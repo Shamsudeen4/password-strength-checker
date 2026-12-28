@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Content Security Policy: only allow our own files + the HIBP API. A small security win worth showing off. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src https://api.pwnedpasswords.com; style-src 'self'; script-src 'self'">
+  <title>Password Strength &amp; Breach Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Password Checker</h1>
+    <p class="sub">Checks how strong your password is, then whether it has appeared in a known data breach. Your password never leaves this page.</p>
+
+    <label for="pw" class="label">Password</label>
+    <div class="input-row">
+      <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="Type a password…" />
+      <button id="toggle" type="button" class="ghost" aria-label="Show password">Show</button>
+    </div>
+
+    <!-- Strength meter -->
+    <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+    <div class="meter-info">
+      <span id="strength-label">—</span>
+      <span id="crack-time"></span>
+    </div>
+
+    <!-- Basic requirements checklist -->
+    <ul id="checklist" class="checklist">
+      <li data-rule="length">At least 12 characters</li>
+      <li data-rule="lower">Lowercase letter</li>
+      <li data-rule="upper">Uppercase letter</li>
+      <li data-rule="digit">Number</li>
+      <li data-rule="symbol">Symbol</li>
+    </ul>
+
+    <!-- Warnings about weak patterns, and tips to fix them -->
+    <ul id="warnings" class="warnings"></ul>
+
+    <button id="check-btn" type="button" class="primary" disabled>Check for breaches</button>
+    <div id="breach-result" class="result" role="status" aria-live="polite"></div>
+
+    <!-- Passphrase generator -->
+    <section class="generator" aria-labelledby="gen-title">
+      <h2 id="gen-title">Need a better one?</h2>
+      <p>Random words are hard to guess and easier to remember.</p>
+      <div class="gen-row">
+        <label for="word-count">Words</label>
+        <select id="word-count">
+          <option>5</option>
+          <option selected>6</option>
+          <option>7</option>
+          <option>8</option>
+        </select>
+        <button id="generate" type="button" class="secondary">Generate passphrase</button>
+      </div>
+      <div id="phrase-box" hidden>
+        <p id="phrase" class="phrase" aria-live="polite"></p>
+        <div class="gen-row">
+          <button id="copy" type="button" class="secondary">Copy</button>
+          <button id="use-phrase" type="button" class="secondary">Check this one</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <details class="how">
+      <summary>How the breach check stays private</summary>
+      <p>Your password is hashed with SHA-1 in your browser. Only the <strong>first 5 characters</strong> of that hash are sent to Have I Been Pwned. The API returns every breached hash that starts with those 5 characters (hundreds of them), and this page looks for a match locally. This is called <em>k-anonymity</em>: the server never learns your password or even its full hash.</p>
+      <p id="hash-demo" class="mono"></p>
+    </details>
+  </main>
+
+  <script src="vendor/zxcvbn.js"></script>
+  <script src="wordlist.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
