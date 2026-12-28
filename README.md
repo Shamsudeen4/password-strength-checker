@@ -2,6 +2,8 @@
 
 A small web app that rates how strong a password is and checks whether it has appeared in a known data breach, using the [Have I Been Pwned](https://haveibeenpwned.com/Passwords) Pwned Passwords API. The password never leaves the browser.
 
+**Live site:** https://password-strength-checker-live.vercel.app
+
 ## Features
 - Live strength meter (Very weak → Very strong) with an estimated crack time
 - Checklist for length, lowercase, uppercase, numbers, and symbols
@@ -62,7 +64,6 @@ node --test
 
 ## Ideas for extending it
 - **Backend version:** a Node/Express or Flask proxy with rate limiting and security headers (HSTS, X-Frame-Options)
-- **Deploy:** GitHub Pages or Netlify (both serve over HTTPS)
 
 ## Credits
 Breach data from [Have I Been Pwned](https://haveibeenpwned.com/) by Troy Hunt (CC BY 4.0). Strength estimation by [zxcvbn](https://github.com/dropbox/zxcvbn) (MIT, Dropbox).
