@@ -53,7 +53,11 @@ script.js    strength analysis, HIBP lookup, passphrase generator, UI wiring
 wordlist.js  words for the passphrase generator
 script.test.js  unit tests
 vendor/      zxcvbn 4.4.2 and its MIT license, unmodified from npm
+vercel.json  build settings for the live site
 ```
+
+## Publishing
+Pushing to `main` on GitHub publishes the live site through Vercel. Only the files named in the `buildCommand` in `vercel.json` are published, so add any new page file there too.
 
 ## Tests
 Needs Node 20+, nothing to install:
